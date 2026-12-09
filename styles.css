@@ -408,6 +408,7 @@ button.cal-cell { cursor: pointer; background-size: cover; background-position: 
 /* ---------- Footer ---------- */
 .foot { margin-top: 44px; padding: 28px var(--pad) 32px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .92rem; display: grid; gap: 10px; }
 .foot-name { font-family: var(--display); font-size: 1.3rem; color: var(--text); }
+.foot-note { font-size: .8rem; opacity: .8; }
 .social { display: flex; justify-content: center; gap: 8px; }
 .social a { padding: 10px 12px; }
 

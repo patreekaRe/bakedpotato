@@ -28,6 +28,7 @@
       <a href="https://www.instagram.com/bakedpotatojazzclub/">Instagram</a>
       <a href="https://twitter.com/BakedPotatoJazz">X</a>
     </p>
+    <p class="foot-note">Unofficial concept by Patrick Rosal, not affiliated with The Baked Potato.</p>
   </footer>
   <nav class="tabbar" aria-label="Quick actions">
     <a href="index.html#shows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Shows</a>

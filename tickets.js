@@ -109,7 +109,10 @@
     let amount = 50, monthly = false;
     page.innerHTML = `
       <p class="crumb"><a href="index.html">Home</a> / Scholarship</p>
-      <h1>Don Randi Baked Potato Music Scholarship</h1>
+      <div class="give-intro">
+        <img src="https://assets.thundertix.com/campaigns/3480/original/New-Don-Randi-pic.webp" alt="Don Randi, founder of The Baked Potato" width="167" height="250">
+        <h1>Don Randi Baked Potato Music Scholarship</h1>
+      </div>
       <p class="lede">Honor the legacy of our founder, jazz legend Don Randi. Your donation gives financial aid to aspiring musicians and keeps jazz, fusion and contemporary music alive for generations to come.</p>
       <section class="order" id="give">
         <div class="seg" role="group" aria-label="How often">

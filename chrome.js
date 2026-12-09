@@ -14,10 +14,8 @@
     </a>
     <nav class="top-nav" aria-label="Main">
       <a href="index.html#shows">Shows</a>
+      <a href="menu.html"${cur("menu.html")}>Menu</a>
       <a href="index.html#visit">Visit</a>
-      <a href="menu.html">Menu</a>
-      <a href="store.html">Shop</a>
-      <a href="artists.html">Artists</a>
     </nav>
     <a class="btn btn-sm" href="index.html#shows">Tickets</a>
   </header>
@@ -33,6 +31,13 @@
   <footer class="foot">
     <p class="foot-name">The Baked Potato</p>
     <p>3787 Cahuenga Blvd, Studio City, CA 91604<br><a href="tel:+18189801615">818-980-1615</a></p>
+    <p class="foot-links">
+      <a href="store.html">Gift shop</a>
+      <a href="artists.html">Artists</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="tickets.html?view=donate">Scholarship</a>
+      <a href="tickets.html?view=resend">Resend tickets</a>
+    </p>
     <p class="social">
       <a href="https://www.facebook.com/thebakedpotato/">Facebook</a>
       <a href="https://www.instagram.com/bakedpotatojazzclub/">Instagram</a>

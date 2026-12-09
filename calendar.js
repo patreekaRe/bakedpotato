@@ -12,7 +12,6 @@
   let mi = months.indexOf(today.slice(0, 7));
   let selected = byDate[today] ? today : (shows.find((s) => s.date >= today) || {}).date;
 
-  const priceLine = ([a, b, p]) => `${a === b ? `Inside $${a}` : `Inside $${a} / $${b}`} · Patio $${p}`;
   const long = (iso) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" }).format(new Date(iso + "T12:00:00Z"));
 
   const renderDay = () => {
@@ -48,8 +47,7 @@
       const s = byDate[iso];
       const cls = ["cal-cell", s ? "has-show" : "", iso < today ? "past" : "", iso === today ? "today" : "", iso === selected ? "sel" : ""].join(" ");
       h += s
-        ? `<button type="button" class="${cls}" data-d="${iso}" aria-label="${esc(long(iso))}: ${esc(s.title)}" aria-pressed="${iso === selected}"
-             style="background-image:linear-gradient(rgba(20,10,10,.35),rgba(20,10,10,.82)),url('${esc(s.img)}')"><b>${d}</b><span>${esc(s.title)}</span></button>`
+        ? `<button type="button" class="${cls}" data-d="${iso}" aria-label="${esc(long(iso))}: ${esc(s.title)}" aria-pressed="${iso === selected}"><b>${d}</b><span>${esc(s.title)}</span></button>`
         : `<span class="${cls}"><b>${d}</b></span>`;
     }
     document.getElementById("cal").innerHTML = h;

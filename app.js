@@ -11,16 +11,6 @@
     return { dow: f({ weekday: "short" }), dowLong: f({ weekday: "long" }), mon: f({ month: "short" }), day: f({ day: "numeric" }) };
   };
 
-  const priceLine = ([first, second, patio]) => {
-    const inside = first === second ? `Inside $${first}` : `Inside $${first} / $${second}`;
-    return `${inside} · Patio $${patio}`;
-  };
-
-  const lineupHtml = (lineup) =>
-    lineup.length
-      ? `<ul class="lineup">${lineup.map(([n, r]) => `<li><span>${esc(n)}</span><em>${esc(r)}</em></li>`).join("")}</ul>`
-      : `<ul class="lineup"><li><em>Lineup to be announced</em></li></ul>`;
-
   const upcoming = (window.SHOWS || []).filter((s) => s.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
   // ---- Tonight / next up ----
@@ -50,27 +40,22 @@
   }
 
   // ---- Show list ----
-  const FIRST = 14; // nights shown before "Show all"
+  // Each row is one link to the show's page, where the lineup, prices and tickets are.
+  const FIRST = 10; // nights shown before "Show all"
   const list = document.getElementById("show-list");
   list.innerHTML = upcoming.length
     ? upcoming.map((s, i) => {
         const p = parts(s.date);
+        const isTonight = s.date === today;
         const sub = s.feat || s.lineup.slice(0, 3).map(([n]) => n).join(", ");
         return `
-        <li class="show${s.date === today ? " is-tonight" : ""}${i >= FIRST ? " extra" : ""}" data-q="${esc((s.title + " " + (s.feat || "") + " " + s.lineup.flat().join(" ")).toLowerCase())}">
-          <details>
-            <summary>
-              <span class="date" aria-label="${p.dowLong}, ${p.mon} ${p.day}"><small>${p.dow}</small><b>${p.day}</b><small>${p.mon}</small></span>
-              <img src="${esc(s.img)}" alt="" loading="lazy" width="64" height="64">
-              <span class="info"><strong>${esc(s.title)}</strong><span>${esc(sub)}</span></span>
-              <span class="chev" aria-hidden="true"></span>
-            </summary>
-            ${lineupHtml(s.lineup)}
-          </details>
-          <div class="show-foot">
-            <span class="prices">${esc(s.priceText)}</span>
-            <a class="btn btn-sm" href="tickets.html?event=${s.id}" aria-label="Tickets for ${esc(s.title)}, ${p.mon} ${p.day}">Tickets</a>
-          </div>
+        <li class="show${isTonight ? " is-tonight" : ""}${i >= FIRST ? " extra" : ""}" data-q="${esc((s.title + " " + (s.feat || "") + " " + s.lineup.flat().join(" ")).toLowerCase())}">
+          <a href="tickets.html?event=${s.id}">
+            <span class="date"><small>${p.dow}</small><b>${p.day}</b><small>${p.mon}</small></span>
+            <span class="info"><strong>${esc(s.title)}${isTonight ? ' <span class="pill">Tonight</span>' : ""}</strong>${sub ? `<span>${esc(sub)}</span>` : ""}</span>
+            <span class="price">${esc(s.priceText)}</span>
+            <span class="go" aria-hidden="true"></span>
+          </a>
         </li>`;
       }).join("")
     : `<li class="empty">The schedule is being updated. <a href="tickets.html?view=calendar">See the full calendar</a>.</li>`;
@@ -92,10 +77,4 @@
     list.querySelectorAll(".show").forEach((li) => { const ok = !t || li.dataset.q.includes(t); li.hidden = !ok; if (ok) n++; });
     showCount.textContent = t ? (n ? n + (n === 1 ? " night" : " nights") + ' with "' + showQ.value.trim() + '"' : 'No upcoming shows match "' + showQ.value.trim() + '"') : "";
   });
-
-  // ---- Artists ----
-  const artists = window.ARTISTS || {};
-  document.getElementById("artist-list").innerHTML = Object.entries(artists)
-    .map(([letter, names]) => `<div class="letter"><h3>${letter}</h3><ul>${names.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`)
-    .join("");
 })();

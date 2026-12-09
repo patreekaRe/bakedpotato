@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before and After — The Baked Potato website</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#140a0a; --surface:#1f1211; --surface-2:#2a1817; --line:#3b2422; --gold:#f0b54a; --text:#f6ede5; --muted:#bda99d; --bad:#e07a6a; --good:#9fd08a; --r:14px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Inter", system-ui, sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1, h2 { font-family: "Fraunces", Georgia, serif; line-height: 1.1; margin: 0; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+    h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin-top: 56px; }
+    p { margin: 10px 0 0; }
+    .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
+    .lede { color: var(--muted); max-width: 62ch; font-size: 1.05rem; }
+    .note { color: var(--muted); font-size: .85rem; }
+
+    /* headline numbers */
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+    .stat b { display: block; font: 700 clamp(1.6rem, 6vw, 2.4rem)/1 "Fraunces", serif; color: var(--gold); }
+    .stat span { display: block; margin-top: 6px; color: var(--muted); font-size: .9rem; }
+
+    /* live phones */
+    .tabs { display: flex; gap: 8px; margin-top: 18px; overflow-x: auto; scrollbar-width: none; }
+    .tabs button { flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    .tabs button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a0d05; }
+    .phones { display: grid; gap: 28px; margin-top: 18px; justify-items: center; }
+    .phone { width: min(375px, 100%); }
+    .phone h3 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .phone h3 a { color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; }
+    .phone.before h3 { color: var(--bad); }
+    .phone.after h3 { color: var(--good); }
+    .phone iframe { display: block; width: 100%; height: 680px; border: 6px solid #000; border-radius: 28px; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .phone p { color: var(--muted); font-size: .9rem; min-height: 3em; }
+
+    /* comparison table */
+    .table { margin-top: 18px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .row:last-child { border-bottom: 0; }
+    .row strong { font-weight: 600; }
+    .row .was::before, .row .now::before { display: inline-block; width: 4.2em; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .row .was { color: var(--muted); }
+    .row .was::before { content: "Today"; color: var(--bad); }
+    .row .now::before { content: "Mock"; color: var(--good); }
+
+    .cards { display: grid; gap: 10px; margin-top: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+    .card h3 { margin: 0 0 4px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .honest .card { border-style: dashed; }
+    ul.plain { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+    ul.plain li { margin: 6px 0; }
+    ul.plain strong { color: var(--text); }
+    a { color: var(--gold); }
+
+    @media (min-width: 820px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      .phones { grid-template-columns: 1fr 1fr; }
+      .row { grid-template-columns: 1.1fr 1.4fr 1.4fr; gap: 20px; align-items: baseline; }
+      .row .was::before, .row .now::before { display: block; width: auto; }
+      .cards { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      .live { display: none; }
+      .stat, .row, .card { background: #fff; border-color: #bbb; }
+      .stat b { color: #7a1212; }
+      .lede, .note, .stat span, .row .was, .card p, ul.plain { color: #333; }
+      ul.plain strong { color: #000; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Website redesign mock · December 2026</p>
+  <h1>The Baked Potato website, before and after</h1>
+  <p class="lede">Most people look up a show on their phone. This compares the current site with a working redesign at phone size, using the club's own shows, menu and shop.</p>
+
+  <div class="stats">
+    <div class="stat"><b>1½ screens</b><span>of empty maroon on the current homepage before any content appears</span></div>
+    <div class="stat"><b>0 taps</b><span>to see tonight's show in the mock. Today it isn't on the homepage at all</span></div>
+    <div class="stat"><b>12,500px</b><span>of scrolling on today's calendar for 16 shows. The mock fits its show list and every other section into a little over half that</span></div>
+    <div class="stat"><b>70 → 4</b><span>style and script files loaded by the homepage</span></div>
+  </div>
+
+  <section class="live">
+    <h2>Try both, side by side</h2>
+    <p class="lede">Both phones are live and scrollable. Pick a section to load it in each.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Section to compare"></div>
+    <div class="phones">
+      <div class="phone before">
+        <h3>Today <a id="old-link" href="#" target="_blank" rel="noopener">open in a new tab</a></h3>
+        <iframe id="old" title="Current website" loading="lazy"></iframe>
+        <p id="old-note"></p>
+      </div>
+      <div class="phone after">
+        <h3>Redesign mock <a id="new-link" href="#" target="_blank" rel="noopener">open in a new tab</a></h3>
+        <iframe id="new" title="Redesign mock" loading="lazy"></iframe>
+        <p id="new-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <h2>Section by section</h2>
+  <div class="table">
+    <div class="row"><strong>First screen</strong><span class="was">A blank maroon block 1,264px tall, then a welcome paragraph that repeats itself.</span><span class="now">Hours, tonight's band, the lineup, prices and a tickets button.</span></div>
+    <div class="row"><strong>Finding a show</strong><span class="was">One long page of full-size posters. No search, no dates to jump to.</span><span class="now">A compact list, a search by band, player or instrument, and a month grid with posters on each day.</span></div>
+    <div class="row"><strong>Buying tickets</strong><span class="was">Prices and the fee are listed as text, and you add them up yourself. The patio and refund notice is repeated on every show.</span><span class="now">Pick 1st set, 2nd set or patio and see the total with the $6.25 fee before paying. The notice appears once.</span></div>
+    <div class="row"><strong>Menu</strong><span class="was">A picture of a QR code. On a phone there is nothing to tap. It leads to a Word document.</span><span class="now">The full menu as a page: 24 potatoes, salads, cocktails, wine, beer and the liquor list, with photos.</span></div>
+    <div class="row"><strong>Artists</strong><span class="was">A list of names with no links.</span><span class="now">Searchable, and every player in an upcoming lineup links to the nights they play.</span></div>
+    <div class="row"><strong>Getting there</strong><span class="was">A 150px map thumbnail in the footer. The address is not written anywhere.</span><span class="now">Address, hours, a full-width map, and one-tap Directions and Call on every page.</span></div>
+    <div class="row"><strong>Questions</strong><span class="was">Ages, sets, patio seating and refunds are scattered through ticket listings.</span><span class="now">A "Good to know" section answers seven of them in the club's own words.</span></div>
+    <div class="row"><strong>Gift shop</strong><span class="was">Works, in a light theme that doesn't match the site.</span><span class="now">The same live store, in the site's colours.</span></div>
+    <div class="row"><strong>Things that are broken</strong><span class="was">The "On Demand" slide leads to an error page. Pinch-to-zoom is switched off. The "LIVE" slide says "No Events".</span><span class="now">None of these.</span></div>
+  </div>
+  <p class="note">Measurements were taken on the live site at a 375px-wide phone screen on November 30, 2026.</p>
+
+  <h2>New things the current site doesn't have</h2>
+  <div class="cards">
+    <div class="card"><h3>Tonight, automatically</h3><p>The homepage always leads with tonight's show and switches over after closing time.</p></div>
+    <div class="card"><h3>Search</h3><p>"Which night is Dennis Chambers playing?" is one search, on shows or artists.</p></div>
+    <div class="card"><h3>Add to calendar and share</h3><p>On every show page, so a ticket buyer can bring friends.</p></div>
+    <div class="card"><h3>A thumb-reach bar</h3><p>Shows, Menu, Directions and Call stay at the bottom of the screen on phones.</p></div>
+  </div>
+
+  <div class="honest">
+    <h2>What the mock does not do yet</h2>
+    <div class="cards">
+      <div class="card"><h3>Live show updates</h3><p>The shows were copied by hand on November 30. A real build would read them from the ticketing system automatically.</p></div>
+      <div class="card"><h3>Real payment</h3><p>Ticket and donation flows stop at a "demo only" notice. Payment would stay with the club's existing ticketing provider.</p></div>
+      <div class="card"><h3>The club's own photos</h3><p>Menu photos are stock placeholders. Real photos of the food, drinks and room would replace them.</p></div>
+      <div class="card"><h3>Hosting and old links</h3><p>It runs on one computer. Going live means hosting it and forwarding the current site's addresses.</p></div>
+    </div>
+  </div>
+
+  <h2>Two ways to deliver it</h2>
+  <ul class="plain">
+    <li><strong>A new look on the current setup.</strong> Keep WordPress, the ticketing and the shop exactly as they are, and apply this design on top. Staff keep updating shows the way they do now.</li>
+    <li><strong>A new, lighter site.</strong> Rebuild as shown here. Faster and simpler to maintain, with a small automatic link to the ticketing system for the show list.</li>
+  </ul>
+</main>
+
+<script src="shows.js"></script>
+<script>
+  // Pick a show that is still upcoming so the mock ticket page always has something to sell.
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date(Date.now() - 3 * 3600e3));
+  const next = (window.SHOWS || []).find((s) => s.date >= today) || (window.SHOWS || [])[0];
+  const OLD = "https://www.thebakedpotato.com";
+  const PAIRS = [
+    { name: "Home", old: OLD + "/", neu: "index.html", was: "Scroll down: the first content is past a screen and a half of blank colour.", now: "Tonight's show, prices and tickets on the first screen." },
+    { name: "Shows", old: OLD + "/events-calendar/", neu: "calendar.html", was: "One poster per screen. Keep scrolling.", now: "The whole month at a glance. Tap a day." },
+    { name: "Tickets", old: OLD + "/events-calendar/", neu: next ? "tickets.html?event=" + next.id : "index.html#shows", was: "Find the show in the long list, then tap Buy tickets.", now: "Lineup, then pick tickets and see the total with fees." },
+    { name: "Menu", old: OLD + "/menu/", neu: "menu.html", was: "A QR code to scan with the phone you are holding.", now: "The full menu with photos and prices." },
+    { name: "Shop", old: OLD + "/store/", neu: "store.html", was: "Works, in a different style from the rest of the site.", now: "Same live store, matching colours." },
+  ];
+  const tabs = document.getElementById("tabs");
+  const set = (i) => {
+    const p = PAIRS[i];
+    document.getElementById("old").src = p.old;
+    document.getElementById("new").src = p.neu;
+    document.getElementById("old-link").href = p.old;
+    document.getElementById("new-link").href = p.neu;
+    document.getElementById("old-note").textContent = p.was;
+    document.getElementById("new-note").textContent = p.now;
+    tabs.querySelectorAll("button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  };
+  tabs.innerHTML = PAIRS.map((p, i) => `<button type="button" data-i="${i}">${p.name}</button>`).join("");
+  tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(Number(b.dataset.i)); });
+  set(0);
+</script>
+</body>
+</html>

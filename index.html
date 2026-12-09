@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Baked Potato — Live Jazz Nightly in Studio City Since 1970</title>
+  <meta name="description" content="The Baked Potato jazz club. Live music every night, 6PM–1AM. Kitchen open until 11:30. All ages welcome.">
+  <meta name="theme-color" content="#140a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#shows">Skip to shows</a>
+
+  <header class="top">
+    <a class="logo" href="#top" aria-label="The Baked Potato, home">
+      <img src="https://es5tphr8wqq.exactdn.com/wp-content/uploads/2017/08/logo-1.png?strip=all" alt="The Baked Potato, est. 1970" width="215" height="56">
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#shows">Shows</a>
+      <a href="#visit">Visit</a>
+      <a href="menu.html">Menu</a>
+      <a href="store.html">Shop</a>
+      <a href="#artists">Artists</a>
+    </nav>
+    <a class="btn btn-sm" href="#shows">Tickets</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Studio City · Est. 1970</p>
+        <h1>Live music every night.</h1>
+        <p class="facts">Open 6PM–1AM <span>·</span> Kitchen until 11:30 <span>·</span> All ages</p>
+      </div>
+      <div id="tonight" class="tonight" aria-live="polite"></div>
+    </section>
+
+    <section id="shows" class="section">
+      <div class="section-head">
+        <h2>Upcoming shows</h2>
+        <a class="more" href="calendar.html">Month view</a>
+      </div>
+      <p class="policy">
+        Two sets nightly. <strong>Patio seats are a live video feed</strong>, not inside the club.
+        A $6.25 processing fee applies to every ticket. No refunds, exchanges or transfers.
+      </p>
+      <label class="search">
+        <span class="sr">Search shows</span>
+        <input id="show-q" type="search" placeholder="Search a band, player or instrument" autocomplete="off">
+      </label>
+      <p id="show-count" class="menu-note" aria-live="polite"></p>
+      <ol id="show-list" class="show-list"></ol>
+      <button id="show-all" class="btn btn-ghost show-all" type="button" hidden></button>
+      <p class="resend"><a href="tickets.html?view=resend">Lost your tickets? Resend them</a></p>
+    </section>
+
+    <section id="visit" class="section">
+      <h2>Visit</h2>
+      <div class="visit">
+        <dl class="visit-info">
+          <div><dt>Hours</dt><dd>Open nightly, 6PM–1AM</dd></div>
+          <div><dt>Kitchen</dt><dd>Until 11:30PM</dd></div>
+          <div><dt>Ages</dt><dd>All ages welcome</dd></div>
+          <div><dt>Address</dt><dd>3787 Cahuenga Blvd<br>Studio City, CA 91604</dd></div>
+          <div class="visit-actions">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=The+Baked+Potato+3787+Cahuenga+Blvd+Studio+City+CA">Get directions</a>
+            <a class="btn btn-ghost" href="tel:+18189801615">Call 818-980-1615</a>
+          </div>
+        </dl>
+        <iframe class="map" title="Map showing The Baked Potato" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3302.3765212155554!2d-118.3652538491749!3d34.1367080206262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2be46c8139ab7%3A0x8900c6cfa93b252e!2sThe+Baked+Potato!5e0!3m2!1sen!2sus!4v1501872159636"></iframe>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details><summary>Are all ages welcome?</summary><p>Yes. The Baked Potato is all ages, every night.</p></details>
+        <details><summary>When are you open?</summary><p>Every night from 6PM to 1AM. The kitchen serves until 11:30PM.</p></details>
+        <details><summary>How do the two sets work?</summary><p>There are two sets a night, and each is ticketed separately. Pick the 1st set or the 2nd set when you buy.</p></details>
+        <details><summary>What is a patio ticket?</summary><p>Patio seats watch the show as a live video concert outside. You are not inside the club. Inside tickets seat you in the room with the band.</p></details>
+        <details><summary>Are there fees?</summary><p>A $6.25 processing fee is added to every ticket. An 18% gratuity may be added for parties of 6 or more and checks of $200 or more.</p></details>
+        <details><summary>Can I get a refund or swap nights?</summary><p>No. Advance tickets cannot be refunded, exchanged or transferred.</p></details>
+        <details><summary>I lost my tickets</summary><p><a href="tickets.html?view=resend">Resend them to your email</a>.</p></details>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="feature">
+        <img src="https://es5tphr8wqq.exactdn.com/wp-content/uploads/2021/01/bp-potatoes-002.jpg?strip=all&w=900" alt="Stuffed baked potatoes with salad" loading="lazy" width="900" height="600">
+        <div>
+          <h2>Dinner with the show</h2>
+          <p>Our famous stuffed baked potatoes and more, served at your table until 11:30PM.</p>
+          <a class="btn" href="menu.html">See the menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="section-head">
+        <h2>Gift shop</h2>
+        <a class="more" href="store.html">All items</a>
+      </div>
+      <ul class="shop">
+        <li><a href="store.html#!/Baked-Potato-Mens-T-Shirt/p/213573054"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/32290373/1568775568.jpg" alt="" loading="lazy" width="300" height="300"><b>Men's T-Shirt</b><span>$40</span></a></li>
+        <li><a href="store.html#!/Baked-Potato-Womens-T-Shirt/p/213573179"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/32290373/1502761819.jpg" alt="" loading="lazy" width="300" height="300"><b>Women's T-Shirt</b><span>$40</span></a></li>
+        <li><a href="store.html#!/Baked-Potato-Hat/p/213586740"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/32290373/1571791048.jpg" alt="" loading="lazy" width="300" height="300"><b>Hat</b><span>$30</span></a></li>
+        <li><a href="store.html#!/Baked-Potato-Mug-The-Ultimate-Gift-for-the-Jazz-Lover-in-Your-Life/p/879555491"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/32290373/products/879555491/6448511832.jpg" alt="" loading="lazy" width="300" height="300"><b>Mug</b><span>$30</span></a></li>
+        <li><a href="store.html#!/Baked-Potato-Christmas-Ornament-2024-Classic-Glass/p/713696935"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/32290373/4675172407.jpg" alt="" loading="lazy" width="300" height="300"><b>Glass Ornament</b><span>$20</span></a></li>
+        <li><a href="store.html#!/Baked-Potato-Christmas-Ornament-2024-Shatterproof/p/713696937"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/32290373/4675172444.jpg" alt="" loading="lazy" width="300" height="300"><b>Shatterproof Ornament</b><span>$10</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="give">
+        <h2>Don Randi Baked Potato Music Scholarship</h2>
+        <p>Honor the legacy of our founder, jazz legend Don Randi. Your donation gives financial aid to aspiring musicians and keeps jazz, fusion and contemporary music alive for generations to come.</p>
+        <a class="btn btn-ghost" href="tickets.html?view=donate">Donate</a>
+      </div>
+    </section>
+
+    <section id="artists" class="section">
+      <h2>Who plays here</h2>
+      <p class="lede">Home to some of the greatest musicians in the world since 1970.</p>
+      <a class="btn btn-ghost" href="artists.html" style="margin-top:14px">Search the artist directory</a>
+      <details class="artists">
+        <summary>Browse artists A–Z</summary>
+        <div id="artist-list" class="artist-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name">The Baked Potato</p>
+    <p>3787 Cahuenga Blvd, Studio City, CA 91604<br><a href="tel:+18189801615">818-980-1615</a></p>
+    <p class="social">
+      <a href="https://www.facebook.com/thebakedpotato/">Facebook</a>
+      <a href="https://www.instagram.com/bakedpotatojazzclub/">Instagram</a>
+      <a href="https://twitter.com/BakedPotatoJazz">X</a>
+    </p>
+  </footer>
+
+  <nav class="tabbar" aria-label="Quick actions">
+    <a href="#shows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Shows</a>
+    <a href="menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h4v10"/></svg>Menu</a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=The+Baked+Potato+3787+Cahuenga+Blvd+Studio+City+CA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>Directions</a>
+    <a href="tel:+18189801615"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
+  </nav>
+
+  <script src="shows.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

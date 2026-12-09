@@ -432,7 +432,7 @@ button.cal-cell { cursor: pointer; background-size: cover; background-position: 
   display: grid; place-content: center; justify-items: center; gap: 3px;
   font-size: .72rem; font-weight: 600; text-decoration: none; color: var(--muted);
 }
-.tabbar a:active { color: var(--gold); }
+.tabbar a:active, .tabbar a[aria-current] { color: var(--gold); }
 .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Tablet and up ---------- */
@@ -468,7 +468,22 @@ button.cal-cell { cursor: pointer; background-size: cover; background-position: 
   .artist-list { columns: 4; }
 }
 
+/* ---------- App-style page transitions ----------
+   Moving between pages cross-fades the content while the header and the
+   phone tab bar stay put. Browsers without support just load the page. */
+@view-transition { navigation: auto; }
+.top { view-transition-name: site-header; }
+.tabbar { view-transition-name: tabbar; }
+::view-transition-old(root) { animation: vt-out .14s ease-out both; }
+::view-transition-new(root) { animation: vt-in .24s ease-out both; }
+::view-transition-group(site-header), ::view-transition-group(tabbar) { animation: none; }
+::view-transition-old(site-header), ::view-transition-old(tabbar) { display: none; }
+::view-transition-new(site-header), ::view-transition-new(tabbar) { animation: none; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }

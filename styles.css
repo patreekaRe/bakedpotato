@@ -169,20 +169,24 @@ details[open] .chev { transform: rotate(-135deg); }
 
 /* ---------- Scholarship ---------- */
 .give {
-  padding: 16px; border-radius: var(--radius);
+  padding: 18px; border-radius: var(--radius);
   background: linear-gradient(135deg, var(--brand-deep), #3a0c0c);
   border: 1px solid rgba(240,181,74,.28);
-  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center;
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; align-items: center;
 }
-.give img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
-.give-text { display: grid; gap: 8px; justify-items: start; }
-.give h2 { font-size: 1.15rem; line-height: 1.2; }
-.give p { color: #ecd9cf; font-size: .92rem; }
-.give .eyebrow { color: var(--gold); font-size: .72rem; }
-.give .btn { margin-top: 4px; }
+/* Phone: round portrait beside the title, text and button full width below */
+.give img {
+  grid-row: 1 / span 2; width: 76px; height: 76px; object-fit: cover; object-position: 50% 32%;
+  border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+.give-text { display: contents; }
+.give .eyebrow { color: var(--gold); font-size: .7rem; align-self: end; }
+.give h2 { font-size: 1.15rem; line-height: 1.2; align-self: start; }
+.give p:not(.eyebrow) { grid-column: 1 / -1; color: #ecd9cf; font-size: .95rem; margin-top: 10px; }
+.give .btn { grid-column: 1 / -1; margin-top: 10px; }
 .section-give { padding-bottom: 0; }
 .give-intro { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 14px; }
-.give-intro img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.give-intro img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
 
 /* ---------- Artists ---------- */
 .artists { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -462,6 +466,10 @@ button.cal-cell { cursor: pointer; background-size: cover; background-position: 
   .feature > div { padding: 32px; }
   .shop { grid-template-columns: repeat(3, 1fr); }
   .give { padding: 28px 32px; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; }
+  .give img { grid-row: auto; width: 150px; height: 225px; border-radius: 12px; border: 0; object-position: center; }
+  .give-text { display: grid; gap: 10px; justify-items: start; }
+  .give p:not(.eyebrow), .give .btn { margin-top: 0; }
+  .give .btn { justify-self: start; }
   .give h2 { font-size: 1.7rem; }
   .give p { font-size: 1rem; }
   .give-intro { grid-template-columns: 150px minmax(0, 1fr); gap: 28px; }

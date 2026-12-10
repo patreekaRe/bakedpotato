@@ -202,15 +202,23 @@ details[open] .chev { transform: rotate(-135deg); }
 html:has(.has-subnav) { scroll-padding-top: 130px; }
 .chips {
   position: sticky; top: 57px; z-index: 10;
-  display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none;
-  margin: 16px calc(var(--pad) * -1) 0; padding: 6px var(--pad);
+  display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none;
+  margin: 14px calc(var(--pad) * -1) 0; padding: 4px var(--pad);
   background: rgba(20, 10, 10, .95); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
 .chips::-webkit-scrollbar { display: none; }
-.chips a { flex: none; display: inline-flex; align-items: center; min-height: 40px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+.chips a { flex: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap; }
 .chips a:hover, .chips a:active { color: var(--gold); }
-.menu-sec { margin-top: 30px; }
+.menu-open { margin-top: 2px; font-weight: 600; }
+.menu-key { display: flex; gap: 18px; margin-top: 8px; color: var(--muted); font-size: .85rem; }
+.menu-sec { margin-top: 26px; }
+/* Phones: fade the right edge of the two scrolling rows so it is clear there is more to swipe to. */
+@media (max-width: 759px) {
+  .chips, .pfilter { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .has-subnav .crumb { display: none; }
+  .has-subnav .page h1 { margin-top: 0; }
+}
 .menu-sec h2 { font-size: 1.5rem; }
 .menu-sec h3.sub { margin: 20px 0 2px; color: var(--gold); font: 700 .8rem var(--body); letter-spacing: .08em; text-transform: uppercase; }
 .each { font: 600 .9rem var(--body); color: var(--gold); margin-left: 6px; white-space: nowrap; }
@@ -228,12 +236,14 @@ html:has(.has-subnav) { scroll-padding-top: 130px; }
 .tag { display: inline-block; padding: 1px 6px; border: 1px solid #5d7a4a; color: #a9cf8e; border-radius: 6px; font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; vertical-align: 2px; }
 .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 /* potato tiles: photo fills the tile, name over a gradient, price tag on the corner */
-.pfilter { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; margin: 10px calc(var(--pad) * -1) 0; padding: 0 var(--pad); }
+.pfilter { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 14px calc(var(--pad) * -1) 0; padding: 0 var(--pad); }
 .pfilter::-webkit-scrollbar { display: none; }
-.pfilter button { flex: none; min-height: 40px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 600 .9rem var(--body); cursor: pointer; white-space: nowrap; }
-.pfilter button[aria-pressed="true"] { color: var(--gold); border-bottom-color: var(--gold); }
-.pgrid { grid-auto-flow: dense; }
-.ptile { aspect-ratio: 4 / 5; }
+.pfilter button { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 600 .85rem var(--body); cursor: pointer; white-space: nowrap; }
+.pfilter button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a0d05; }
+/* The tile keeps its slot in the grid while its card is lifted to the middle of the screen. */
+.ptile { aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--surface); }
+.pshade { position: fixed; inset: 0; z-index: 40; background: rgba(10, 5, 5, .74); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.pshade.on { opacity: 1; pointer-events: auto; }
 .ptile[hidden] { display: none; }
 .ptile button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; cursor: pointer; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; }
 .ptile button:hover { box-shadow: 0 0 0 2px var(--gold); }
@@ -244,8 +254,7 @@ html:has(.has-subnav) { scroll-padding-top: 130px; }
 .ptile-text { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .ptile strong { font: 700 1rem/1.2 var(--display); text-wrap: balance; }
 .ptile .ptile-more { display: none; color: #e6d8cd; font-size: .9rem; line-height: 1.45; max-width: 46ch; }
-.ptile.open { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
-.ptile.open button { box-shadow: 0 0 0 2px var(--gold); }
+.ptile.open button { box-shadow: 0 0 0 2px var(--gold), 0 30px 80px rgba(0, 0, 0, .6); will-change: transform; }
 .ptile.open strong { font-size: 1.6rem; }
 .ptile.open .ptile-more { display: block; }
 .ptile.open .price { font-size: 1.05rem; padding: 5px 13px; }
@@ -267,7 +276,6 @@ html:has(.has-subnav) { scroll-padding-top: 130px; }
   .menu-sec .dishes:not(.compact) { columns: 2; column-gap: 40px; }
   .pgrid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .pfilter { margin-left: 0; margin-right: 0; padding: 0; flex-wrap: wrap; }
-  .ptile.open { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
   .ptile.open strong { font-size: 2rem; }
   .mlist { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .banner img { height: 200px; }

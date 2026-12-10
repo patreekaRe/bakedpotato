@@ -179,14 +179,14 @@ window.MENU_PHOTOS = {
     <li><div class="dish"><span class="dish-name">${esc(name)}</span>${price != null ? `<b>${esc(money(price))}</b>` : ""}</div></li>`;
 
   // Photo on top: the potato grid.
-  // Every potato is a photo tile. Tapping one blows it up to the large version; one is open at a time.
+  // Every potato is a photo tile. Tapping one lifts it out of the grid for a closer look; one is up at a time.
   const FILTERS = [["all", "All 24"], ["veg", "Vegetarian"], ["vegan", "Vegan"], ["chicken", "Chicken"], ["steak", "Steak"], ["ham", "Ham & Bacon"], ["egg", "Egg"]];
   const cats = (name, tag) => [tag && "veg", tag === "vg" && "vegan", /chicken/i.test(name) && "chicken", /steak/i.test(name) && "steak", /ham|bacon/i.test(name) && "ham", /egg/i.test(name) && "egg"].filter(Boolean).join(" ");
   const card = ([num, name, price, desc, tag]) => `
-    <li class="ptile${num === 24 ? " open" : ""}" data-cat="${cats(name, tag)}">
-      <button type="button" aria-expanded="${num === 24}">
+    <li class="ptile" data-cat="${cats(name, tag)}">
+      <button type="button" aria-expanded="false">
         ${img(num, 900, 900, "")}
-        <span class="num">${num === 24 ? "Chef's special" : "No. " + num}</span>
+        <span class="num">${num === 24 ? "Special" : "No. " + num}</span>
         <span class="price">${money(price)}</span>
         <span class="ptile-text">
           <strong>${esc(name)}${tagHtml(tag)}</strong>
@@ -209,10 +209,9 @@ window.MENU_PHOTOS = {
   const body = (s) => {
     let h = "";
     if (window.MENU_PHOTOS[s.id]) h += `<div class="banner">${img(s.id, 1200, 420, "")}</div>`;
-    if (s.note) h += `<p class="menu-note">${esc(s.note)}</p>`;
+    if (s.note) h += `<p class="menu-note">${esc(s.note)}${s.numbered ? " Tap any potato for a closer look." : ""}</p>`;
     if (s.items && s.numbered) h += `
       <div class="pfilter" role="group" aria-label="Filter potatoes">${FILTERS.map(([k, label], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${label}</button>`).join("")}</div>
-      <p class="menu-note">Tap any potato for a closer look.</p>
       <ul class="pgrid">${s.items.map(card).join("")}</ul>`;
     else if (s.items && s.items.some((i) => window.MENU_PHOTOS[i[0]])) h += `<ul class="mlist">${s.items.map(media).join("")}</ul>`;
     else if (s.items) h += `<ul class="dishes">${s.items.map(([n, p, d]) => `<li><div class="dish"><span class="dish-name">${esc(n)}</span><b>${money(p)}</b></div>${d ? `<p>${esc(d)}</p>` : ""}</li>`).join("")}</ul>`;
@@ -233,34 +232,73 @@ window.MENU_PHOTOS = {
       : `<section id="${s.id}" class="menu-sec"><h2>${head(s)}</h2>${body(s)}</section>`
   ).join("");
 
-  // Potato tiles: tap to enlarge, tap again to shrink.
+  // Potato tiles: tap one and it lifts out of the grid to the middle of the screen, like picking a card
+  // up off the table. The grid underneath never moves. Tap it again, tap outside or press Escape and it
+  // drops back into its slot.
   const grid = document.querySelector(".pgrid");
-  const setOpen = (tile) => grid.querySelectorAll(".ptile").forEach((t) => {
-    const on = t === tile;
-    t.classList.toggle("open", on);
-    t.querySelector("button").setAttribute("aria-expanded", String(on));
-  });
+  const shade = document.body.appendChild(Object.assign(document.createElement("div"), { className: "pshade" }));
+  const TIMING = { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "forwards" };
+  let lifted = null;
+
+  // The tile's slot in the grid, written as a transform away from where the lifted card rests.
+  const toSlot = (tile, btn) => {
+    const slot = tile.getBoundingClientRect(), up = btn.getBoundingClientRect();
+    return `translate(${slot.left - up.left}px, ${slot.top - up.top}px) scale(${slot.width / up.width})`;
+  };
+  const settle = (tile) => {
+    if (tile.landing) { tile.landing.onfinish = null; tile.landing.cancel(); tile.landing = null; }
+    tile.querySelector("button").removeAttribute("style");
+    tile.classList.remove("open");
+  };
+
+  const lift = (tile) => {
+    settle(tile);
+    const btn = tile.querySelector("button");
+    const h = Math.min(innerHeight - 120, 640, (innerWidth - 32) * 1.25), w = h / 1.25; // same 4:5 shape as the tile
+    Object.assign(btn.style, { position: "fixed", zIndex: 41, width: w + "px", height: h + "px", left: (innerWidth - w) / 2 + "px", top: (innerHeight - h) / 2 + "px", transformOrigin: "0 0" });
+    tile.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    shade.classList.add("on");
+    const rise = btn.animate([{ transform: toSlot(tile, btn) }, { transform: "none" }], TIMING);
+    rise.onfinish = () => rise.cancel();
+    lifted = tile;
+  };
+
+  const drop = () => {
+    if (!lifted) return;
+    const tile = lifted, btn = tile.querySelector("button");
+    lifted = null;
+    shade.classList.remove("on");
+    btn.setAttribute("aria-expanded", "false");
+    if (tile.hidden) return settle(tile);
+    tile.landing = btn.animate([{ transform: "none" }, { transform: toSlot(tile, btn) }], TIMING);
+    tile.landing.onfinish = () => settle(tile);
+  };
+
   grid.addEventListener("click", (e) => {
     const tile = e.target.closest(".ptile");
     if (!tile) return;
-    const opening = !tile.classList.contains("open");
-    setOpen(opening ? tile : null);
-    if (opening) requestAnimationFrame(() => tile.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    const again = tile === lifted;
+    drop();
+    if (!again) lift(tile);
   });
+  shade.addEventListener("click", drop);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") drop(); });
+  // Only a change of width counts: phones fire "resize" whenever the address bar slides away.
+  let wide = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; drop(); } });
 
   // Potato filters.
   document.querySelector(".pfilter").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-f]");
     if (!b) return;
     const f = b.dataset.f;
+    drop();
     document.querySelectorAll(".pfilter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    let firstShown = null;
     grid.querySelectorAll(".ptile").forEach((t) => {
       t.hidden = f !== "all" && !t.dataset.cat.split(" ").includes(f);
-      if (!t.hidden && !firstShown) firstShown = t;
+      if (t.hidden) settle(t); // a card filtered out mid-drop has no slot to land in
     });
-    const open = grid.querySelector(".ptile.open");
-    if (!open || open.hidden) setOpen(firstShown); // always lead with one large tile
   });
 
   // Open the liquor list when someone jumps to it from the chips.

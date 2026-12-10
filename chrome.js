@@ -30,6 +30,7 @@
     document.body.insertAdjacentHTML("beforeend", `
   <footer class="foot">
     <p class="foot-name">The Baked Potato</p>
+    <p class="foot-about">Home to some of the greatest musicians in the world since 1970. Stellar music nightly and great food.</p>
     <p>3787 Cahuenga Blvd, Studio City, CA 91604<br><a href="tel:+18189801615">818-980-1615</a></p>
     <p class="foot-links">
       <a href="store.html">Gift shop</a>

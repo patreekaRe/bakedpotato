@@ -97,6 +97,7 @@ h2 { font-size: 1.6rem; }
 .feat { color: var(--gold); font-weight: 600; margin-top: 6px; }
 .names { color: var(--muted); margin-top: 6px; font-size: .95rem; }
 .tonight .prices { margin: 12px 0 14px; font-weight: 600; }
+.tonight .prices span { color: var(--gold); }
 
 /* ---------- Sections ---------- */
 .section { padding: 36px var(--pad) 0; max-width: 1080px; margin: 0 auto; }
@@ -379,6 +380,7 @@ button.cal-cell:hover { border-color: var(--gold); }
 /* ---------- Footer ---------- */
 .foot { margin-top: 44px; padding: 28px var(--pad) 32px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .92rem; display: grid; gap: 10px; }
 .foot-name { font-family: var(--display); font-size: 1.3rem; color: var(--text); }
+.foot-about { max-width: 44ch; margin: 0 auto; }
 .foot-note { font-size: .8rem; opacity: .8; }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; color: var(--text); }
 .social { display: flex; justify-content: center; gap: 8px; }

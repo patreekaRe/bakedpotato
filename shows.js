@@ -1,12 +1,13 @@
 // Snapshot of the club's ThunderTix listing, taken 2026-12-08 (32 shows, Dec 8 to Jan 11).
 // Each show: id (ThunderTix event id), date (YYYY-MM-DD), title, optional feat line,
 // image, lineup [name, role], and ticket tiers [name, note, price].
-// std(a, b, p) is the usual night: 1st set inside, 2nd set inside, patio.
+// std(a, b, p) is the usual night: 1st set inside (8PM), 2nd set inside (10PM), patio.
+// Sets are at 8PM and 10PM unless a show gives its own `times`.
 const TIX = "https://thebakedpotato.thundertix.com/events/";
 const IMG = "https://assets.thundertix.com/events/multi/";
 const INSIDE = "Inside the club";
 const PATIO = "Live video feed, not inside the club";
-const std = (a, b, p) => [["1st set", INSIDE, a], ["2nd set", INSIDE, b], ["Patio", PATIO, p]];
+const std = (a, b, p) => [["1st set · 8PM", INSIDE, a], ["2nd set · 10PM", INSIDE, b], ["Patio", PATIO, p]];
 
 const OZ_JOE = [["Oz Noy", "Guitar"], ["Joe Bonamassa", "Guitar"], ["Will Lee", "Bass"], ["Steve Ferrone", "Drums"]];
 const STERN = [["Mike Stern", "Guitar"], ["Dennis Chambers", "Drums"], ["Leni Stern", "Guitar / Vocals"], ["Janik Gwizdala", "Bass"], ["Bob Franceschini", "Sax"]];
@@ -70,8 +71,8 @@ window.SHOWS = [
     lineup: [["Kirk Fletcher", "Guitar / Vocals"], ["Michael Landau", "Guitar"], ["Travis Carlton", "Bass"], ["Toss Panos", "Drums"]],
     tiers: std(30, 25, 15),
   },
-  { id: 271309, date: "2026-12-26", title: "Billy Childs", feat: "Six-time Grammy winner", img: "219034/template3/billy_childs1.png?1789426207", lineup: CHILDS, tiers: [["1st show", INSIDE, 45], ["2nd show", INSIDE, 40]] },
-  { id: 271310, date: "2026-12-27", title: "Billy Childs", feat: "Six-time Grammy winner", img: "219035/template3/billy_childs1.png?1789426397", lineup: CHILDS, tiers: [["1st show", INSIDE, 45], ["2nd show", INSIDE, 40]] },
+  { id: 271309, date: "2026-12-26", title: "Billy Childs", feat: "Six-time Grammy winner", img: "219034/template3/billy_childs1.png?1789426207", lineup: CHILDS, tiers: [["1st show · 8PM", INSIDE, 45], ["2nd show · 10PM", INSIDE, 40]] },
+  { id: 271310, date: "2026-12-27", title: "Billy Childs", feat: "Six-time Grammy winner", img: "219035/template3/billy_childs1.png?1789426397", lineup: CHILDS, tiers: [["1st show · 8PM", INSIDE, 45], ["2nd show · 10PM", INSIDE, 40]] },
   {
     id: 271311, date: "2026-12-28", title: "Brandon Fields Allstar B-Day", feat: "Plus special guests", img: "219038/template3/brandon_fields.jpeg?1789427117",
     lineup: [["Brandon Fields", "Saxophone"], ["Walt Fowler", "Trumpet"], ["Mitch Forman", "Keys"], ["Rene Camacho", "Bass"], ["Lenny Castro", "Percussion"], ["Chad Wackerman", "Drums"]],
@@ -94,7 +95,7 @@ window.SHOWS = [
     id: 271324, date: "2026-12-31", title: "Don Randi & Quest", feat: "New Year's Eve celebration, 8PM. Dinner, drinks and all-star jazz", img: "219040/template3/new-year-colorful-fireworks-over-city-animated-gif.gif?1789427269",
     lineup: [["Don Randi", "Keyboards"], ["Jonathan Dresel", "Drums"], ["Jerry Watts Jr.", "Bass"], ["John De Patie", "Guitar"], ["Billy Hulting", "Percussion"]],
     tiers: [["Full package", "All-inclusive night", 210], ["Cover only", INSIDE, 105], ["Patio cover", PATIO, 25]],
-    priceText: "Package $210 · Cover $105 · Patio $25",
+    priceText: "Package $210 · Cover $105 · Patio $25", times: "8PM",
   },
   {
     id: 274127, date: "2027-01-02", title: "The Lao Tizer Band", feat: "Contemporary jazz, with special guest Elliott Yamin", img: "224330/template3/LAO_TIZER_JAN_2027.jpeg?1794447629",
@@ -134,7 +135,7 @@ window.SHOWS = [
   const inside = [...new Set(s.tiers.filter((t) => t[1] === INSIDE).map((t) => "$" + t[2]))].join(" / ");
   const patio = s.tiers.find((t) => t[1] === PATIO);
   const priceText = s.priceText || [inside && "Inside " + inside, patio && "Patio $" + patio[2]].filter(Boolean).join(" · ");
-  return { ...s, img: IMG + s.img, url: TIX + s.id, priceText };
+  return { ...s, img: IMG + s.img, url: TIX + s.id, priceText, times: s.times || "8PM & 10PM" };
 });
 
 window.ARTISTS = {

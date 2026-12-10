@@ -34,7 +34,7 @@
       <article class="event">
         <img src="${esc(show.img)}" alt="" width="800" height="450">
         <div class="event-body">
-          <p class="badge">${esc(when)}</p>
+          <p class="badge">${esc(when)} · ${esc(show.times)}</p>
           <h1>${esc(show.title)}</h1>
           ${show.feat ? `<p class="feat">${esc(show.feat)}</p>` : ""}
           <div class="event-actions">

@@ -27,7 +27,7 @@
         <h2>${esc(next.title)}</h2>
         ${next.feat ? `<p class="feat">${esc(next.feat)}</p>` : ""}
         <p class="names">${esc(names)}</p>
-        <p class="prices">${esc(next.priceText)}</p>
+        <p class="prices">${esc(next.times)} <span>·</span> ${esc(next.priceText)}</p>
         <a class="btn btn-lg" href="tickets.html?event=${next.id}">Get tickets</a>
       </div>`;
   } else {

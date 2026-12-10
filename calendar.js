@@ -27,7 +27,7 @@
           <h2>${esc(s.title)}</h2>
           ${s.feat ? `<p class="feat">${esc(s.feat)}</p>` : ""}
           <p class="names">${esc(s.lineup.map(([n]) => n).slice(0, 6).join(", "))}${s.lineup.length > 6 ? ` + ${s.lineup.length - 6} more` : ""}</p>
-          <p class="prices">${esc(s.priceText)}</p>
+          <p class="prices">${esc(s.times)} <span>·</span> ${esc(s.priceText)}</p>
           ${past ? `<p class="names">This show has passed.</p>` : `<a class="btn btn-lg" href="tickets.html?event=${s.id}">Get tickets</a>`}
         </div>
       </article>`;
